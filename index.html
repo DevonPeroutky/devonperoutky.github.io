@@ -118,8 +118,22 @@
                 </video>
               </div>
               <div class="min-w-0">
-                <h3 class="text-sm sm:text-base font-extrabold tracking-[0.025em] group-hover:text-accent group-focus-visible:text-accent underline-offset-4 group-hover:underline">An interactive 3D guide to dithering</h3>
+                <h3 class="text-sm sm:text-base font-extrabold tracking-[0.025em] group-hover:text-accent group-focus-visible:text-accent underline-offset-4 group-hover:underline">Interactive 3D guide to dithering</h3>
                 <p class="font-dm text-sm font-medium text-neutral-600 mt-1">I need you to read this so that all the time I spent creating the animations can start to make sense.</p>
+              </div>
+            </a>
+            <a href="/qr-worlds/" class="flex items-center gap-4 group rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 overflow-hidden rounded-lg">
+                <img
+                  src="media/qr-worlds-stillwater.webp"
+                  alt=""
+                  width="384" height="256"
+                  class="block w-full h-full object-cover"
+                >
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-base font-extrabold tracking-[0.025em] group-hover:text-accent group-focus-visible:text-accent underline-offset-4 group-hover:underline">QR Worlds</h3>
+                <p class="font-dm text-sm font-medium text-neutral-600 mt-1">3D interactive scenes that are also fully valid QR codes</p>
               </div>
             </a>
           </div>
@@ -402,18 +416,19 @@
   </main>
 
   <script>
-    const preview = document.querySelector('[data-video-preview]');
-    const video = preview.querySelector('video');
+    const previewVideos = document.querySelectorAll('[data-video-preview] video');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const updatePreview = () => {
       const active = document.visibilityState === 'visible'
         && !reducedMotion.matches;
 
-      if (active) {
-        video.play().catch(() => {});
-      } else {
-        video.pause();
+      for (const video of previewVideos) {
+        if (active) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
       }
     };
 
